@@ -60,7 +60,7 @@
     #whispersLayer {
       position: fixed;
       inset: 0;
-      z-index: 5;
+      z-index: 25;
       pointer-events: none;
       overflow: hidden;
     }
@@ -74,26 +74,39 @@
       justify-content: center;
       width: 42px;
       height: 42px;
+      margin-left: -21px;
+      margin-top: -21px;
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 230, 167, 0.32) 0%, rgba(255, 126, 179, 0.08) 55%, transparent 72%);
-      border: 1px solid rgba(255, 230, 167, 0.28);
+      background: radial-gradient(circle, rgba(255, 230, 167, 0.38) 0%, rgba(255, 126, 179, 0.14) 58%, transparent 76%);
+      border: 1px solid rgba(255, 230, 167, 0.45);
       color: var(--gold-bright);
       font-size: 16px;
       animation: floatWhisper 6s ease-in-out infinite;
       transition: transform 0.25s ease, background 0.25s ease, opacity 0.3s ease;
-      box-shadow: 0 0 18px rgba(246, 201, 120, 0.25);
+      box-shadow: 0 0 18px rgba(246, 201, 120, 0.35);
+      z-index: 26;
+      touch-action: manipulation;
     }
 
     .whisper-star:hover, .whisper-star:active {
       transform: scale(1.22);
-      background: radial-gradient(circle, rgba(255, 126, 179, 0.45) 0%, rgba(246, 201, 120, 0.15) 65%, transparent 80%);
+      background: radial-gradient(circle, rgba(255, 126, 179, 0.5) 0%, rgba(246, 201, 120, 0.2) 65%, transparent 82%);
     }
 
     .whisper-star.found {
-      border-color: rgba(255, 126, 179, 0.55);
+      border-color: rgba(255, 126, 179, 0.65);
       color: var(--rose-soft);
-      opacity: 0.6;
+      opacity: 0.72;
     }
+
+    /* Desktop sky positions (all 7 stars framed around the card) */
+    .whisper-star[data-idx="0"] { left: 8%; top: 16%; }
+    .whisper-star[data-idx="1"] { left: 92%; top: 17%; }
+    .whisper-star[data-idx="2"] { left: 10%; top: 82%; }
+    .whisper-star[data-idx="3"] { left: 90%; top: 80%; }
+    .whisper-star[data-idx="4"] { left: 7%; top: 48%; }
+    .whisper-star[data-idx="5"] { left: 93%; top: 48%; }
+    .whisper-star[data-idx="6"] { left: 50%; top: 8%; }
 
     @keyframes floatWhisper {
       0%, 100% { transform: translateY(0px) scale(1); }
@@ -105,7 +118,8 @@
       top: 22px;
       left: 50%;
       transform: translateX(-50%) translateY(-18px);
-      z-index: 60;
+      z-index: 90;
+      width: max-content;
       max-width: min(90vw, 420px);
       background: rgba(20, 14, 42, 0.92);
       backdrop-filter: blur(14px);
@@ -123,6 +137,8 @@
     .whisper-toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+      cursor: pointer;
     }
     .whisper-toast .toast-tag {
       display: block;
@@ -150,13 +166,15 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 32px 20px 96px;
+      padding: 96px 20px 96px;
       text-align: center;
+      pointer-events: none;
     }
 
     .vault-card {
       position: relative;
       z-index: 12;
+      pointer-events: auto;
       max-width: 680px;
       width: 100%;
       padding: 40px 26px;
@@ -255,14 +273,23 @@
     .whisper-progress {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
       margin-top: 22px;
       padding: 9px 16px;
       border-radius: 999px;
       background: rgba(246, 201, 120, 0.09);
-      border: 1px solid rgba(246, 201, 120, 0.25);
+      border: 1px solid rgba(246, 201, 120, 0.3);
       color: var(--gold-bright);
+      font-family: inherit;
       font-size: 0.84rem;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+    }
+    .whisper-progress:hover, .whisper-progress:active {
+      background: rgba(246, 201, 120, 0.18);
+      border-color: rgba(246, 201, 120, 0.55);
+      transform: translateY(-1px);
     }
 
     .vault-note {
@@ -1171,6 +1198,26 @@
       border-color: var(--rose);
     }
 
+    @media (max-width: 720px) {
+      #lockedScreen.active { padding: 84px 16px 104px; }
+      .whisper-star {
+        width: 36px;
+        height: 36px;
+        margin-left: -18px;
+        margin-top: -18px;
+        font-size: 14px;
+        top: 38px !important;
+      }
+      .whisper-star[data-idx="0"] { left: 11%; }
+      .whisper-star[data-idx="1"] { left: 24%; }
+      .whisper-star[data-idx="2"] { left: 37%; }
+      .whisper-star[data-idx="3"] { left: 50%; }
+      .whisper-star[data-idx="4"] { left: 63%; }
+      .whisper-star[data-idx="5"] { left: 76%; }
+      .whisper-star[data-idx="6"] { left: 89%; }
+      .whisper-toast { top: 72px; }
+    }
+
     @media (max-width: 560px) {
       .vault-card { padding: 30px 18px; }
       .countdown-grid { gap: 8px; }
@@ -1227,9 +1274,9 @@
         <span>✨ Birthday + New Year Midnight Magic</span>
       </div>
 
-      <div class="whisper-progress" id="whisperCounter">
+      <button type="button" class="whisper-progress" id="whisperCounter" aria-label="Show next birthday whisper">
         ✨ Tap the glowing stars around the sky (<span id="foundCount">0</span>/<span id="totalWhispers">0</span> birthday whispers found)
-      </div>
+      </button>
 
       <p class="vault-note">Keep this link open right before 12:00 AM—the final 5 seconds are worth watching.</p>
     </div>
@@ -1711,42 +1758,50 @@ Make a big wish tonight—and don't forget to smile.`
     /* =====================================================================
        WHISPERS (LOCKED SKY)
        ===================================================================== */
+    let nextWhisperIdx = 0;
+
+    function openWhisper(idx) {
+      const text = CONFIG.whispers[idx];
+      const btn = document.querySelector(`.whisper-star[data-idx="${idx}"]`);
+      foundWhispers.add(idx);
+      if (btn) btn.classList.add("found");
+      document.getElementById("foundCount").textContent = foundWhispers.size;
+      showToast(`Birthday Whisper ${idx + 1}/${CONFIG.whispers.length}`, text);
+      playSparkleChime([659.25, 880]);
+      nextWhisperIdx = (idx + 1) % CONFIG.whispers.length;
+    }
+
     function renderWhispers() {
       const layer = document.getElementById("whispersLayer");
       layer.innerHTML = "";
       document.getElementById("totalWhispers").textContent = CONFIG.whispers.length;
 
-      const spots = [
-        { left: "8%", top: "14%" },
-        { left: "86%", top: "16%" },
-        { left: "14%", top: "82%" },
-        { left: "84%", top: "79%" },
-        { left: "6%", top: "48%" },
-        { left: "90%", top: "48%" },
-        { left: "48%", top: "7%" }
-      ];
-
       CONFIG.whispers.forEach((text, idx) => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "whisper-star" + (foundWhispers.has(idx) ? " found" : "");
+        btn.dataset.idx = String(idx);
         btn.innerHTML = "✦";
         btn.setAttribute("aria-label", `Birthday whisper ${idx + 1}`);
-        const spot = spots[idx % spots.length];
-        btn.style.left = spot.left;
-        btn.style.top = spot.top;
         btn.style.animationDelay = `${(idx * 0.7) % 4}s`;
 
-        btn.addEventListener("click", () => {
-          foundWhispers.add(idx);
-          btn.classList.add("found");
-          document.getElementById("foundCount").textContent = foundWhispers.size;
-          showToast(`Birthday Whisper ${idx + 1}/${CONFIG.whispers.length}`, text);
-          playSparkleChime([659.25, 880]);
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openWhisper(idx);
         });
         layer.appendChild(btn);
       });
     }
+
+    document.getElementById("whisperCounter").addEventListener("click", () => {
+      const unread = CONFIG.whispers.findIndex((_, i) => !foundWhispers.has(i));
+      openWhisper(unread !== -1 ? unread : nextWhisperIdx);
+    });
+
+    document.getElementById("whisperToast").addEventListener("click", () => {
+      document.getElementById("whisperToast").classList.remove("show");
+      clearTimeout(toastTimeout);
+    });
 
     function showToast(tag, msg) {
       const toast = document.getElementById("whisperToast");
@@ -1754,7 +1809,7 @@ Make a big wish tonight—and don't forget to smile.`
       document.getElementById("toastText").textContent = msg;
       toast.classList.add("show");
       clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => toast.classList.remove("show"), 4200);
+      toastTimeout = setTimeout(() => toast.classList.remove("show"), 5500);
     }
 
     /* =====================================================================
@@ -1781,6 +1836,7 @@ Make a big wish tonight—and don't forget to smile.`
       document.getElementById("finaleOverlay").classList.remove("active");
       document.getElementById("lockedScreen").classList.remove("active");
       document.getElementById("whispersLayer").style.display = "none";
+      document.getElementById("whisperToast").classList.remove("show");
       document.getElementById("unlockedScreen").classList.add("active");
       window.scrollTo({ top: 0, behavior: "instant" });
       if (celebrate) {
