@@ -131,6 +131,7 @@
       text-align: center;
       font-size: 0.94rem;
       box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5), 0 0 25px rgba(255, 126, 179, 0.2);
+      user-select: text;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.35s ease, transform 0.35s ease;
@@ -912,7 +913,7 @@
     /* ==================== WAX-SEALED LETTERS ==================== */
     .letters-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 20px;
     }
 
@@ -1417,6 +1418,10 @@
       }
     }
 
+    @media (max-width: 600px) {
+      .letters-grid { grid-template-columns: 1fr; }
+    }
+
     @media (max-width: 560px) {
       .vault-card { padding: 30px 18px; }
       .countdown-grid { gap: 8px; }
@@ -1693,13 +1698,13 @@
 
       // Floating stars on the locked countdown page
       whispers: [
-        "Hint #1: Don't sleep before 12:00 AM—your birthday deserves a midnight celebration. 🎂",
-        "Hint #2: The fireworks at midnight aren't just for 2027—they're for you. 🎆",
-        "Hint #3: I saved some of my favorite photos of you inside this vault. 📸",
-        "Hint #4: There are 3 wax-sealed letters waiting for you when the clock hits zero. 💌",
-        "Hint #5: You get to blow out real birthday candles right on your screen. 🕯️",
-        "Hint #6: Even from afar, I still wanted to be right there when your birthday begins. 🌙",
-        "Hint #7: Born on January 1st—no wonder you always feel like a fresh start. ✨"
+        "Hint #1: Secret code — shift each key 1 step right on your keyboard to decode: u kicw tiy vyxgu 🔐",
+        "Hint #2: At zero, the sky won't stay quiet for long—2027 isn't the only reason things are lighting up. ✨",
+        "Hint #3: Five little frozen moments are pinned up inside—some of my favorite smiles, waiting to be opened up close. 🖼️",
+        "Hint #4: Four secrets stay sealed until the clock strikes zero—break each mark open when you're ready to read my heart. 🤍",
+        "Hint #5: Five tiny glowing lights are waiting for your breath—close your eyes, make one big wish, and put them out. 🌟",
+        "Hint #6: Turn your volume up a little—there's a moving memory inside that pauses the music just to steal your smile. 🎧",
+        "Hint #7: Missed 12:00 AM? You can even pull time backward—and before you leave, send one glowing wish floating into the night. 🌙"
       ],
 
       // Rename your WhatsApp video to simply: video (becomes video.mp4)
@@ -1746,7 +1751,16 @@
       // Wax-sealed letters — edit the text freely!
       letters: [
         {
-          tag: "Letter I • The Main Wish",
+          tag: "Letter I • From My Heart",
+          seal: "🩷",
+          date: "January 1, 2027 • 12:00 AM",
+          title: "For My Buchikutty",
+          body: `Hi buchikutty 😘 
+  I love you soooooooooooo much 😘💖. Happy birthday to my wife🫂 , my crime partner 💋,my love, my everything. Sometimes I may act like I don't care but I do 😭 .sorry for making u feel like that. I love you as always. The first time I met you u were smiling and talking to everyone which I loved seeing it. I love everything u do except irritating me🤣🤣.when u confessed that night I took one night to process because i don't believe in me that a girl proposed me I never imagined that thing in my life. Thanks for giving that moment. On this year and your bday im asking a wish from u which u can't avoid u have to do is don't hide ur problems from me.. because I'm ur best friend too.. don't forget actually we both forget this sem may be me 😅😅☺️. usually im not sending long msg because.. idk why.. sorry for this .. can't wait to see you kiss u, hug u. 🥰💗💚🫂😭 I miss you so much buchiii 🩷🩷🩷🩷 once again happy birthday 🎂🎈🎂🫂💋and happy new year buchikutty 😘🥰 `,
+          sign: "Ur lovely boyfriend"
+        },
+        {
+          tag: "Letter II • The Main Wish",
           seal: "🎂",
           date: "January 1, 2027 • 12:00 AM",
           title: "Happy Birthday, Buchikutty",
@@ -1759,7 +1773,7 @@ I hope this new chapter brings you calm mornings, loud laughs, dreams that actua
 Have the happiest birthday ever—you truly deserve every bit of joy coming your way.`
         },
         {
-          tag: "Letter II • Midnight Note",
+          tag: "Letter III • Midnight Note",
           seal: "🌙",
           date: "Written Before Midnight",
           title: "Why I Built This Time Capsule",
@@ -1772,7 +1786,7 @@ So I put together this little corner of the internet instead—something that wo
 Thank you for being someone worth building a midnight surprise for.`
         },
         {
-          tag: "Letter III • Birthday & 2027",
+          tag: "Letter IV • Birthday & 2027",
           seal: "✨",
           date: "Welcome to 2027",
           title: "Here's to Your New Year",
@@ -2204,7 +2218,7 @@ Make a big wish tonight—and don't forget to smile.`
       foundWhispers.add(idx);
       if (btn) btn.classList.add("found");
       document.getElementById("foundCount").textContent = foundWhispers.size;
-      showToast(`Birthday Whisper ${idx + 1}/${CONFIG.whispers.length}`, text);
+      showToast(`Birthday Whisper ${idx + 1}/${CONFIG.whispers.length}`, text, idx === 0 ? 15000 : 6500);
       playSparkleChime([659.25, 880]);
       nextWhisperIdx = (idx + 1) % CONFIG.whispers.length;
     }
@@ -2241,13 +2255,13 @@ Make a big wish tonight—and don't forget to smile.`
       clearTimeout(toastTimeout);
     });
 
-    function showToast(tag, msg) {
+    function showToast(tag, msg, duration = 6500) {
       const toast = document.getElementById("whisperToast");
       document.getElementById("toastTag").textContent = tag;
       document.getElementById("toastText").textContent = msg;
       toast.classList.add("show");
       clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => toast.classList.remove("show"), 5500);
+      toastTimeout = setTimeout(() => toast.classList.remove("show"), duration);
     }
 
     /* =====================================================================
@@ -2616,7 +2630,9 @@ Make a big wish tonight—and don't forget to smile.`
       document.getElementById("modalLetterDate").textContent = letter.date;
       document.getElementById("modalLetterTitle").textContent = letter.title;
       document.getElementById("modalLetterBody").textContent = letter.body;
-      document.getElementById("modalLetterSign").textContent = `— ${CONFIG.senderName}`;
+      const signEl = document.getElementById("modalLetterSign");
+      signEl.textContent = letter.sign !== undefined ? letter.sign : `— ${CONFIG.senderName}`;
+      signEl.style.display = signEl.textContent ? "block" : "none";
       letterModal.classList.add("open");
     }
 
